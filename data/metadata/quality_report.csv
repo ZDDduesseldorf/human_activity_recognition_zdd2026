@@ -1,0 +1,32 @@
+session_id,sensor_set,affected,status,from_label_time_s,to_label_time_s,problem,recommendation,source
+S03,A,right_wrist,unusable,24,end,Battery empty: the recording stops 23 s after its start.,Treat right_wrist as missing.,session table + data check
+S04,A,right_wrist,unusable,9,end,Battery empty: the recording stops 8 s after its start.,Treat right_wrist as missing.,session table + data check
+S05,A,none,ok,,,No known problem.,,session table + data check
+S06,A,right_thigh,unusable,650,end,The sensor fell off at about 656 s and was put back on rotated by about 155 degrees.,Do not use right_thigh from 650 s to the end. The other sensors are not affected.,session table + data check
+S08,B,right_thigh,use with care,,,"The sensor slipped during walking or running; the time was not recorded. No lasting rotation is visible in the walking segments (at most 5 degrees, as in unaffected sessions).",Check right_thigh before use.,session table + data check
+S09,B,right_thigh,use with care,528,end,"The sensor slipped during walking or running. In the data it is rotated by about 20 degrees in the last walking segment (674-687 s), but not in the one before (489-528 s).",Check right_thigh from 528 s on.,session table + data check
+S10,B,right_thigh,use with care,610,end,"The sensor slipped during jumping_jacks (610-637 s). No lasting rotation is visible in the walking segments (at most 6 degrees, as in unaffected sessions).",Check right_thigh from 610 s on.,session table + data check
+S11,B,none,ok,,,No known problem.,,session table + data check
+S12,A,none,ok,,,No known problem.,,session table + data check
+S13,A,right_thigh,use with care,678,end,"The sensor slipped during squats (678-713 s). No lasting rotation is visible in the walking segments (at most 7 degrees, as in unaffected sessions).",Check right_thigh from 678 s on.,session table + data check
+S14,A,right_thigh,use with care,,,The last sync flip of right_thigh is about 2 s earlier than its label; the other sensors agree with the labels.,Times of right_thigh may be off by about 2 s.,data check
+S15,A,none,ok,,,The sensors fell off only after the last activity.,No effect on the activities.,session table + data check
+S16,A,none,ok,,,No known problem.,,session table + data check
+S17,B,all sensors,use with care,,,The last sync flip is about 2.5 s earlier than its label in all four sensors.,Label times may be off by up to 2.5 s.,data check
+S18,B,labels,check,651,655,throw_ball (648-655 s) overlaps sitting (651-657 s).,Check both labels.,data check
+S19,A,none,ok,,,No known problem.,,session table + data check
+S20,A,none,ok,,,No known problem.,,session table + data check
+S21,A,none,ok,,,No known problem.,,session table + data check
+S22,A,right_thigh,use with care,485,end,The sensor slipped during jumping_jacks (485-496 s) and is rotated by about 20 degrees afterwards.,Check right_thigh from 485 s on.,session table + data check
+S23,A,none,ok,,,No known problem.,,session table + data check
+S24,A,right_thigh,use with care,990,end,The sensor slipped during the second running segment (990-1001 s) and is rotated by about 12 degrees afterwards.,Check right_thigh from 990 s on.,session table + data check
+S25,A,none,ok,,,No known problem.,,session table + data check
+S26,B,labels,fixed,,,The trial_id in the first label file did not match the session.,Use the corrected label file.,session table + data check
+S27,B,none,ok,,,No known problem.,,session table + data check
+S28,B,labels,fixed,,,The trial_id in the first label file did not match the session.,Use the corrected label file.,session table + data check
+S28,B,left_wrist,usable,,,"All four sensors show an extra sync flip about 60 s before the labelled one. detect_flip() picks the early flip only for left_wrist (interval 679.4 s instead of 618.9 s), so the course pipeline sets left_wrist to NaN and the session gives 0 windows.",left_wrist is usable: search each flip close to its label time (within 20 s). The interval is then 618.6 s in all four sensors.,session table + data check
+S28,B,labels,check,517,521,walking overlaps jumping_jacks (512-534 s).,Check both labels.,data check
+S28,B,labels,check,572,587,stairs_down overlaps catch_ball (569-587 s).,Check both labels.,data check
+S28,B,labels,check,630,632,jumping_jacks overlaps walking (623-637 s).,Check both labels.,data check
+S29,B,none,ok,,,No known problem.,,session table + data check
+S30,A,right_thigh,use with care,917,end,The sensor shifted during running (917-934 s).,Check right_thigh from 917 s on.,session table
